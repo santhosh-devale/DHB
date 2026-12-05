@@ -10,8 +10,13 @@ export const teamData = [
     employees: [
       { id: 1, name: "Dr. N. Basareddy", post: "District Surgeon (Deputy Director Medical)", qualification: "MBBS, D Ortho, M S General Surgery" },
       { id: 2, name: "Dr. Mallikarjuna", post: "Resident Medical Officer", qualification: "MBBS, MS General Surgery" },
-      { id: 3, name: "T Durgappa", post: "Assistant Administrative Officer (AAO)", qualification: "---" },
-      { id: 4, name: "Raziya Begum M A", post: "Assistant Administrative Officer (AAO)", qualification: "---" },
+    ],
+  },
+  {
+    department: "Assistant Administrative Officers",
+    employees: [
+      { id: 1, name: "T Durgappa", post: "Assistant Administrative Officer (AAO)", qualification: "---" },
+      { id: 2, name: "Raziya Begum M A", post: "Assistant Administrative Officer (AAO)", qualification: "---" },
     ],
   },
   {
@@ -251,6 +256,7 @@ export const teamData = [
 
 const departmentIcons = {
   "Administrative": "fa fa-user-tie",
+  "Assistant Administrative Officers": "fa fa-briefcase",
   "General Medicine": "fa fa-stethoscope",
   "General Surgery": "fa fa-hospital-user",
   "Anaesthesia": "fa fa-syringe",
