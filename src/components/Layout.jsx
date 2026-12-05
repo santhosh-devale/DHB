@@ -61,7 +61,7 @@ const Layout = () => {
               </div>
               <div className="flex items-center sm:space-x-1">
                 <i className="fa-solid fa-rotate-right mr-2"></i>
-                <span>Latest Update on 26/04/2025</span>
+                <span>Latest Update on 05/12/2026</span>
               </div>
             </div>
             
