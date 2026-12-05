@@ -1,5 +1,8 @@
 /* eslint-disable no-unused-vars */
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
+
+// Loaded only when a document is opened, to keep the main bundle small
+const PdfViewer = lazy(() => import("./PdfViewer"));
 
 const RTI_DOCUMENTS = [
   {
@@ -169,11 +172,15 @@ const AboutPage = () => {
                 &times;
               </button>
             </div>
-            <iframe
-              title={activeDoc.label}
-              src={`${activeDoc.src}#toolbar=0&navpanes=0&view=FitH`}
-              className="flex-1 w-full border-0"
-            />
+            <Suspense
+              fallback={
+                <p className="p-6 text-center text-gray-600">
+                  Loading document…
+                </p>
+              }
+            >
+              <PdfViewer key={activeDoc.src} src={activeDoc.src} />
+            </Suspense>
           </div>
         </div>
       )}
