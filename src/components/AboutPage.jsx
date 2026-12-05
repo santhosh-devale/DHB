@@ -1,7 +1,33 @@
 /* eslint-disable no-unused-vars */
-import React from "react";
+import React, { useEffect, useState } from "react";
+
+const RTI_DOCUMENTS = [
+  {
+    label: "RTI 4(1)A and 4(1)B 2024",
+    src: "/docs/rti-4-1-a-b-2024.pdf",
+  },
+  {
+    label: "RTI 2025 4(1)A and 4(1)B",
+    src: "/docs/rti-4-1-a-b-2025.pdf",
+  },
+];
 
 const AboutPage = () => {
+  const [activeDoc, setActiveDoc] = useState(null);
+
+  // Close the preview with Escape and lock background scroll while open
+  useEffect(() => {
+    if (!activeDoc) return;
+    const onKeyDown = (e) => e.key === "Escape" && setActiveDoc(null);
+    document.addEventListener("keydown", onKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [activeDoc]);
+
   return (
     <div className="container mx-auto py-16 px-6">
       {/* Header Section */}
@@ -91,8 +117,66 @@ const AboutPage = () => {
               </p>
             </div>
           </li>
+          <li className="flex items-start">
+            <i className="fas fa-file-alt text-green-700 text-2xl mr-4"></i>
+            <div>
+              <h3 className="font-semibold text-green-800">
+                RTI Disclosures (Section 4(1)(a) &amp; 4(1)(b))
+              </h3>
+              <p className="mb-3">
+                Proactive disclosures under the Right to Information Act, 2005.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {RTI_DOCUMENTS.map((doc) => (
+                  <button
+                    key={doc.src}
+                    type="button"
+                    onClick={() => setActiveDoc(doc)}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-green-700 text-white text-base font-medium hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                  >
+                    <i className="fas fa-eye" aria-hidden="true"></i>
+                    {doc.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </li>
         </ul>
       </div>
+
+      {/* RTI PDF Preview Modal (view only) */}
+      {activeDoc && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-2 md:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeDoc.label}
+          onClick={() => setActiveDoc(null)}
+        >
+          <div
+            className="flex flex-col w-full max-w-5xl h-[90vh] bg-white rounded-lg shadow-xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            <div className="flex items-center justify-between px-4 py-3 bg-green-800 text-white">
+              <h3 className="text-lg font-semibold">{activeDoc.label}</h3>
+              <button
+                type="button"
+                onClick={() => setActiveDoc(null)}
+                className="text-2xl leading-none px-2 hover:text-green-200"
+                aria-label="Close preview"
+              >
+                &times;
+              </button>
+            </div>
+            <iframe
+              title={activeDoc.label}
+              src={`${activeDoc.src}#toolbar=0&navpanes=0&view=FitH`}
+              className="flex-1 w-full border-0"
+            />
+          </div>
+        </div>
+      )}
 
       {/* Decorative Divider */}
       <div className="mt-12 flex justify-center">
